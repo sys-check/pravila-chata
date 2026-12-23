@@ -1,615 +1,84 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>AIHUH · Premium Security</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Правила чата</title>
+<meta name="claude:search" content="Страница с правилами чата на русском языке. Тёмно-фиолетовый фон и стеклянные карточки в стиле liquid glass. Правила поведения участников и модераторов, наказания.">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
-
-* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-body {
-  background: #03050a;
-  color: #e2e8f0;
-  font-family: 'Inter', sans-serif;
-  height: 100vh;
-  height: 100dvh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-}
-
-/* СЛОЖНЫЙ ПРЕМИАЛЬНЫЙ ФОН */
-.bg-premium {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  background: 
-    radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.15), transparent 40%),
-    radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.15), transparent 40%),
-    radial-gradient(circle at 50% 50%, rgba(30, 41, 59, 0.5), #03050a);
-}
-
-/* Плавающие туманности */
-.nova {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.4;
-  animation: float 20s infinite ease-in-out alternate;
-}
-.nova-1 { width: 400px; height: 400px; background: #0ea5e9; top: -100px; left: -100px; animation-delay: 0s; }
-.nova-2 { width: 500px; height: 500px; background: #8b5cf6; bottom: -150px; right: -150px; animation-delay: -5s; }
-.nova-3 { width: 300px; height: 300px; background: #10b981; top: 40%; left: 50%; transform: translate(-50%, -50%); opacity: 0.15; animation-delay: -10s; }
-
-@keyframes float {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(40px, -40px) scale(1.1); }
-}
-
-/* Золотая пыль (звезды) */
-.stars {
-  position: absolute;
-  inset: 0;
-  background-image: 
-    radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.8), transparent),
-    radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.6), transparent),
-    radial-gradient(2px 2px at 70% 30%, rgba(255,255,255,0.4), transparent),
-    radial-gradient(1px 1px at 90% 80%, rgba(255,255,255,0.7), transparent),
-    radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,0.5), transparent);
-  background-size: 200px 200px;
-  opacity: 0.6;
-  animation: twinkle 4s infinite alternate;
-}
-
-@keyframes twinkle {
-  0% { opacity: 0.4; }
-  100% { opacity: 0.8; }
-}
-
-.chat-container {
-  width: 100%;
-  height: 100vh;
-  height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  z-index: 10;
-  opacity: 0;
-  transition: opacity 0.6s;
-}
-
-.chat-container.visible { opacity: 1; }
-
-/* Стеклянная шапка */
-.header {
-  padding: 12px 20px;
-  padding-top: calc(12px + env(safe-area-inset-top));
-  background: rgba(15, 23, 42, 0.6);
-  backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  flex-shrink: 0;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-}
-
-.header-top { display: flex; align-items: center; justify-content: space-between; }
-.header-left { display: flex; align-items: center; gap: 12px; }
-
-.avatar {
-  width: 42px;
-  height: 42px;
-  background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 20px;
-  box-shadow: 0 0 20px rgba(14, 165, 233, 0.5);
-  animation: pulseGlow 3s infinite alternate;
-}
-
-@keyframes pulseGlow {
-  0% { box-shadow: 0 0 15px rgba(14, 165, 233, 0.4); }
-  100% { box-shadow: 0 0 30px rgba(139, 92, 246, 0.6); }
-}
-
-.header h1 {
-  font-size: 1.15em;
-  font-weight: 700;
-  margin: 0;
-  background: linear-gradient(90deg, #fff, #94a3b8);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.header-sub {
-  font-size: 0.65em;
-  color: #38bdf8;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-weight: 600;
-}
-
-.header-right { display: flex; gap: 8px; }
-
-.header-btn {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #cbd5e1;
-  padding: 6px 12px;
-  border-radius: 10px;
-  font-size: 0.8em;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.header-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(56, 189, 248, 0.5);
-  color: #38bdf8;
-}
-
-/* Стеклянная строка ключа */
-.key-bar {
-  display: flex;
-  gap: 8px;
-  background: rgba(0, 0, 0, 0.3);
-  padding: 6px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow: inset 0 2px 10px rgba(0,0,0,0.3);
-}
-
-.key-bar input {
-  flex: 1;
-  background: transparent;
-  border: none;
-  color: #fff;
-  outline: none;
-  font-size: 0.85em;
-  padding: 4px 8px;
-}
-
-.key-bar input::placeholder { color: #64748b; }
-
-.key-bar button {
-  background: linear-gradient(135deg, #0ea5e9, #6366f1);
-  color: #fff;
-  border: none;
-  padding: 6px 16px;
-  border-radius: 10px;
-  font-weight: 600;
-  cursor: pointer;
-  font-size: 0.8em;
-  transition: 0.3s;
-  box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
-}
-
-.key-bar button:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(14, 165, 233, 0.6); }
-
-.key-hint {
-  font-size: 0.65em;
-  color: #64748b;
-  padding-left: 5px;
-}
-
-/* Чат */
-.chat-window {
-  flex: 1;
-  padding: 20px 20px 100px 20px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.message {
-  max-width: 90%;
-  padding: 14px 18px;
-  border-radius: 18px;
-  font-size: 0.95em;
-  line-height: 1.6;
-  white-space: pre-wrap;
-  word-wrap: break-word;
-  animation: msgIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes msgIn {
-  from { opacity: 0; transform: translateY(15px) scale(0.95); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.message.user {
-  align-self: flex-end;
-  background: linear-gradient(135deg, #0ea5e9, #2563eb);
-  color: #fff;
-  border-bottom-right-radius: 4px;
-  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.3);
-}
-
-.message.ai {
-  align-self: flex-start;
-  background: rgba(30, 41, 59, 0.7);
-  backdrop-filter: blur(10px);
-  color: #e2e8f0;
-  border-bottom-left-radius: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-}
-
-.sources-bar {
-  margin-top: 12px;
-  padding-top: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: 0.75em;
-  color: #94a3b8;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.source-chip {
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.2);
-  color: #7dd3fc;
-  padding: 3px 8px;
-  border-radius: 6px;
-  text-decoration: none;
-}
-
-/* Анимация загрузки */
-.typing-indicator {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 12px 18px;
-  background: rgba(30, 41, 59, 0.7);
-  backdrop-filter: blur(10px);
-  border-radius: 18px;
-  border-bottom-left-radius: 4px;
-  align-self: flex-start;
-  width: fit-content;
-  animation: msgIn 0.3s ease-out;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.typing-indicator span {
-  width: 6px;
-  height: 6px;
-  background: #38bdf8;
-  border-radius: 50%;
-  animation: bounce 1.4s infinite ease-in-out both;
-  box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
-}
-
-.typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
-.typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
-
-@keyframes bounce {
-  0%, 80%, 100% { transform: scale(0.4); opacity: 0.4; }
-  40% { transform: scale(1); opacity: 1; }
-}
-
-/* Стеклянное поле ввода */
-.input-area {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  padding: 12px 16px;
-  padding-bottom: calc(12px + env(safe-area-inset-bottom));
-  background: rgba(15, 23, 42, 0.7);
-  backdrop-filter: blur(20px) saturate(180%);
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-
-input[type="text"] {
-  flex: 1;
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #fff;
-  padding: 14px 16px;
-  border-radius: 14px;
-  font-size: 1em;
-  outline: none;
-  transition: 0.3s;
-  box-shadow: inset 0 2px 10px rgba(0,0,0,0.2);
-}
-
-input[type="text"]:focus {
-  border-color: rgba(56, 189, 248, 0.5);
-  background: rgba(0, 0, 0, 0.5);
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
-}
-
-button.send-btn {
-  background: linear-gradient(135deg, #0ea5e9, #6366f1);
-  color: #fff;
-  border: none;
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
-  cursor: pointer;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  transition: 0.3s;
-  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4);
-}
-
-button.send-btn:hover {
-  transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 8px 25px rgba(14, 165, 233, 0.6);
-}
-
-button.send-btn svg { width: 20px; height: 20px; fill: #fff; }
-
-/* Окно выбора языка (Премиум) */
-#lang-screen {
-  position: fixed;
-  inset: 0;
-  background: rgba(3, 5, 10, 0.8);
-  backdrop-filter: blur(25px);
-  z-index: 1000;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  transition: opacity 0.5s;
-}
-
-#lang-screen.hidden { opacity: 0; pointer-events: none; }
-
-.lang-header { text-align: center; margin-bottom: 30px; }
-
-.lang-header h2 {
-  font-size: 2.8em;
-  font-weight: 800;
-  letter-spacing: -1px;
-  background: linear-gradient(135deg, #fff, #38bdf8, #8b5cf6);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  margin-bottom: 8px;
-  filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.3));
-}
-
-.lang-header p { color: #94a3b8; font-size: 1em; }
-
-.lang-container {
-  width: 100%;
-  max-width: 600px;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 12px;
-}
-
-.lang-btn {
-  background: rgba(30, 41, 59, 0.5);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  padding: 16px;
-  border-radius: 16px;
-  font-size: 0.95em;
-  font-weight: 600;
-  color: #cbd5e1;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  transition: 0.3s;
-}
-
-.lang-btn:hover {
-  background: rgba(56, 189, 248, 0.1);
-  border-color: rgba(56, 189, 248, 0.4);
-  transform: translateY(-3px) scale(1.02);
-  color: #fff;
-  box-shadow: 0 10px 30px rgba(56, 189, 248, 0.2);
-}
-
-.toast {
-  position: fixed;
-  bottom: 90px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: linear-gradient(135deg, #0ea5e9, #6366f1);
-  color: #fff;
-  padding: 10px 20px;
-  border-radius: 10px;
-  font-size: 0.9em;
-  opacity: 0;
-  transition: 0.3s;
-  z-index: 2000;
-  pointer-events: none;
-  box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
-}
-
-.toast.show { opacity: 1; }
-
-.attach-btn {
-  background: rgba(255, 255, 255, 0.06);
-  color: #94a3b8;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  width: 46px; height: 46px;
-  border-radius: 14px;
-  cursor: pointer;
-  display: flex; justify-content: center; align-items: center;
-  flex-shrink: 0; font-size: 1.2em;
-}
-input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
-.file-chip {
-  position: absolute;
-  left: 16px;
-  bottom: calc(78px + env(safe-area-inset-bottom));
-  z-index: 20;
-  display: none;
-  align-items: center;
-  gap: 10px;
-  max-width: calc(100% - 32px);
-  padding: 6px 10px;
-  border-radius: 12px;
-  background: rgba(30, 41, 59, 0.95);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  color: #7dd3fc;
-  font-size: 0.8em;
-}
-.file-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.file-chip button { background: none; border: none; color: #fca5a5; cursor: pointer; font-size: 1em; }
+:root{--text:#f4efff;--muted:#c3b4e6;--accent:#c79bff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:#12062b}
+body{color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding:20px 14px 48px;overflow-x:hidden}
+main{max-width:680px;margin:0 auto;display:grid;gap:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<!-- Премиальный фон -->
-<div class="bg-premium">
-  <div class="nova nova-1"></div>
-  <div class="nova nova-2"></div>
-  <div class="nova nova-3"></div>
-  <div class="stars"></div>
-</div>
 
-<div class="toast" id="toast"></div>
+<style>
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(160deg,#1b0a3d,#12062b 55%,#1f0838)}
+.bg i{position:absolute;border-radius:50%;filter:blur(30px);animation:float 14s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:320px;height:320px;background:#7b2ff7;top:-60px;left:-80px;opacity:.75}
+.bg i:nth-child(2){width:260px;height:260px;background:#c026d3;top:38%;right:-90px;opacity:.55;animation-delay:-5s}
+.bg i:nth-child(3){width:340px;height:340px;background:#4338ca;bottom:-100px;left:8%;opacity:.7;animation-delay:-9s}
+@keyframes float{to{transform:translate(50px,70px) scale(1.15)}}
+.glass{position:relative;border-radius:26px;background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.04) 45%,rgba(190,140,255,.1));-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -1px 1px rgba(255,255,255,.12),inset 0 0 24px rgba(200,160,255,.08),0 14px 34px rgba(5,0,20,.45);overflow:hidden}
+.glass::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(220px circle at var(--x,-300px) var(--y,-300px),rgba(255,255,255,.14),transparent 65%)}
+</style>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 
-<!-- Экран выбора языка -->
-<div id="lang-screen">
-  <div class="lang-header">
-    <h2>AIHUH</h2>
-    <p>Выберите язык / Select Language</p>
-  </div>
-  <div class="lang-container" id="langList"></div>
-</div>
+<main>
+<style>
+header{padding:30px 22px;text-align:center}
+h1{font-size:clamp(30px,8vw,44px);line-height:1.15;letter-spacing:-.02em}
+.meta{color:var(--muted);font-size:14px;margin-top:8px}
+.warn{display:inline-block;margin-top:18px;padding:12px 20px;border-radius:99px;font-weight:700;background:linear-gradient(135deg,rgba(199,155,255,.35),rgba(236,72,153,.25));border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 0 28px rgba(168,85,247,.45);color:var(--text);text-decoration:none}
+</style>
+<header class="glass">
+<h1>🗓 Правила чата</h1>
+<p class="meta">23.12.2026 · @kostiiiiiko</p>
+<a class="warn" href="#rules">⚠️ Обязательно прочтите правила чата!</a>
+</header>
 
-<!-- Основной чат -->
-<div class="chat-container" id="chat-container">
-  <div class="header">
-    <div class="header-top">
-      <div class="header-left">
-        <div class="avatar">🕊️</div>
-        <div>
-          <h1>AIHUH</h1>
-          <div class="header-sub">Premium · Security</div>
-        </div>
-      </div>
-      <div class="header-right">
-        <button class="header-btn" onclick="openLangScreen()">🗣 Язык</button>
-        <button class="header-btn" onclick="clearChat()">🗑</button>
-      </div>
-    </div>
-    
-    <div class="key-bar">
-      <input type="password" id="keyInput" placeholder="Вставь любой API-ключ">
-      <button onclick="saveKey()">ОК</button>
-    </div>
-    <div class="key-hint" id="keyHint"></div>
-  </div>
-  
-  <div class="chat-window" id="chatWindow"></div>
+<style>
+.rule{display:flex;gap:14px;padding:18px;scroll-margin-top:12px}
+.num{flex:none;width:44px;height:44px;border-radius:15px;display:grid;place-items:center;font-weight:700;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 1px rgba(255,255,255,.45)}
+.rule>div:last-child{flex:1;min-width:0}
+.pen{margin-top:8px;font-size:14px;color:var(--accent)}
+.steps{display:grid;gap:8px;margin-top:10px}
+.steps p{padding:10px 14px;border-radius:14px;background:rgba(10,0,30,.35);border:1px solid rgba(255,255,255,.12);font-size:14px}
+h2{font-size:20px;margin:14px 6px 0}
+</style>
 
-  <div class="file-chip" id="fileChip"></div>
+<article class="glass rule" id="rules"><div class="num">1</div><div><p>Запрещены шутки про Гитлера.</p><p class="pen">Наказание на усмотрение модератора</p></div></article>
+<article class="glass rule"><div class="num">2</div><div><p>Спам строго запрещён этим правилом.</p><p class="pen">Наказание на усмотрение модератора</p></div></article>
+<article class="glass rule"><div class="num">3</div><div><p>Запрещены шутки про аморальщину.</p><p class="pen">Наказание на усмотрение модератора</p></div></article>
+<article class="glass rule"><div class="num">4</div><div><p>Провокации в сторону модерации запрещены.</p><p class="pen">Наказание на усмотрение модератора (чем масштабнее провокация, тем тяжелее наказание)</p></div></article>
+<article class="glass rule"><div class="num">5</div><div><p>Запрещена реклама чего-либо без разрешения.</p><p class="pen">Наказание на усмотрение модератора</p></div></article>
+<article class="glass rule"><div class="num">6</div><div><p>Запрещён 18+ контент и намёки на него (даже в стикерпаке это нарушение).</p><p class="pen">Наказание на усмотрение модератора</p></div></article>
+<article class="glass rule"><div class="num">7</div><div><p>Запрещены пугающие сцены и т. д., даже в стикерпаке.</p><p class="pen">Наказание на усмотрение модератора</p></div></article>
+<article class="glass rule"><div class="num">8</div><div><p>Запрещено провоцировать кого-либо и конфликтовать. Наказание по пунктам:</p>
+<div class="steps"><p><b>1-е нарушение</b> — мут 5 минут</p><p><b>2-е нарушение</b> — мут 15 минут</p></div></div></article>
+<article class="glass rule"><div class="num">9</div><div><p>Строго запрещено обходить наказания.</p><p class="pen">Строгое наказание на усмотрение модератора</p></div></article>
 
-  <div class="input-area">
-    <label class="attach-btn" for="fileInput" title="Скриншот или текстовый файл">📎</label>
-    <input type="file" id="fileInput" accept="image/*,.txt,.log,.json,.xml,.csv,.md,.html,.js,.py,.sh,.bat,.ps1,.ini,.conf,text/*" onchange="handleFile(event)">
-    <input type="text" id="userInput" placeholder="Опиши проблему..." onkeypress="if(event.key==='Enter') sendMessage()">
-    <button class="send-btn" onclick="sendMessage()">
-      <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-    </button>
-  </div>
-</div>
+<h2>Модерация</h2>
+<article class="glass rule"><div class="num">0.1</div><div><p>Модераторам запрещено нарушать правила. Модератора, который нарушил, должен наказать модератор выше него.</p></div></article>
+<article class="glass rule"><div class="num">0.2</div><div><p>Модератор может наказать вредителя чата, даже если способ, которым он вредит, не запрещён правилами.</p></div></article>
+<article class="glass rule"><div class="num">0.3</div><div><p>Нежелательно спорить с решением модерации и ставить негативные реакции на сообщения любого модератора и т. д.</p><p class="pen">Без наказания</p></div></article>
+
+<style>
+.done{display:block;text-align:center;padding:20px;font-size:19px;font-weight:700;color:var(--text);text-decoration:none;margin-top:14px;transition:transform .15s}
+.done:active{transform:scale(.97)}
+</style>
+<a class="glass done" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener">✅ Если дочитал — нажми</a>
+</main>
 
 <script>
-const STORAGE_KEY = 'AIHUH_UNIVERSAL_KEY';
-const chatWindow = document.getElementById('chatWindow');
-const userInput = document.getElementById('userInput');
-const toast = document.getElementById('toast');
-const keyInput = document.getElementById('keyInput');
-const keyHint = document.getElementById('keyHint');
-const langList = document.getElementById('langList');
-const fileInput = document.getElementById('fileInput');
-const fileChip = document.getElementById('fileChip');
-let history = [];
-let currentLang = 'ru';
-let pendingFile = null;
-let busy = false;
-
-const LANGS = {
-  ru: { name: '🇷🇺 Русский', greeting: 'Привет! Я AIHUH (Премиум). Вставь любой API-ключ сверху (я сам определю сервис) и задай вопрос. Можно прикрепить скриншот или текстовый файл (📎).', placeholder: 'Опиши проблему...' },
-  en: { name: '🇺🇸 English', greeting: 'Hi! I am AIHUH Premium. Paste any API key above (I detect the service) and ask. You can attach a screenshot or text file (📎).', placeholder: 'Describe issue...' },
-  uz: { name: '🇺🇿 O\'zbekcha', greeting: 'Salom! Men AIHUH Premium. API kalitni kiritib, savol bering.', placeholder: 'Muammoni yozing...' },
-  de: { name: '🇩🇪 Deutsch', greeting: 'Hallo! Ich bin AIHUH Premium.', placeholder: 'Problem beschreiben...' },
-  es: { name: '🇪🇸 Español', greeting: '¡Hola! Soy AIHUH Premium.', placeholder: 'Describe el problema...' },
-  fr: { name: '🇫🇷 Français', greeting: 'Salut! Je suis AIHUH Premium.', placeholder: 'Décrivez le problème...' }
-};
-
-// ---------- утилиты ----------
-function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
-function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-function escapeHtml(s) {
-  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-// fetch с таймаутом БЕЗ AbortController (signal ломается в некоторых окружениях)
-function fetchWithTimeout(url, options, ms) {
-  return new Promise((resolve, reject) => {
-    const t = setTimeout(() => reject(new Error('Таймаут запроса')), ms);
-    fetch(url, options).then(
-      (r) => { clearTimeout(t); resolve(r); },
-      (e) => { clearTimeout(t); reject(e); }
-    );
-  });
-}
-function showToast(text) { toast.textContent = text; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2500); }
-
-// ---------- провайдеры ----------
-// kind: 'openai' (совместимый формат) или 'anthropic'
-const PROVIDERS = {
-  groq: { label: 'Groq', kind: 'openai', vision: true,
-    url: 'https://api.groq.com/openai/v1/chat/completions', modelsUrl: 'https://api.groq.com/openai/v1/models',
-    text: ['llama-3.3-70b-versatile', 'openai/gpt-oss-20b', 'openai/gpt-oss-120b', 'llama-3.1-8b-instant'],
-    visionModels: ['meta-llama/llama-4-scout-17b-16e-instruct', 'meta-llama/llama-4-maverick-17b-128e-instruct'],
-    prefer: [/^llama-3\.3-70b/, /gpt-oss-120b/, /gpt-oss-20b/, /llama-3\.1-8b/, /llama-4/, /qwen3/, /kimi/],
-    bad: /whisper|tts|guard|orpheus|playai|embed|safeguard|compound/i, isVision: /llama-4|scout|maverick|vision|-vl/i },
-  openrouter: { label: 'OpenRouter', kind: 'openai', vision: true,
-    url: 'https://openrouter.ai/api/v1/chat/completions', modelsUrl: 'https://openrouter.ai/api/v1/models',
-    text: ['openrouter/free', 'meta-llama/llama-3.3-70b-instruct:free'], visionModels: ['openrouter/free'],
-    only: /:free$/, prefer: [/llama-3\.3-70b/, /gpt-oss/, /gemma/, /qwen/], head: ['openrouter/free'] },
-  gemini: { label: 'Google Gemini', kind: 'openai', vision: true,
-    url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
-    text: ['gemini-flash-latest', 'gemini-2.5-flash'], visionModels: ['gemini-flash-latest', 'gemini-2.5-flash'] },
-  openai: { label: 'OpenAI', kind: 'openai', vision: true,
-    url: 'https://api.openai.com/v1/chat/completions', modelsUrl: 'https://api.openai.com/v1/models',
-    text: ['gpt-4o-mini', 'gpt-4.1-mini'], visionModels: ['gpt-4o-mini', 'gpt-4.1-mini'],
-    only: /^(gpt|chatgpt|o\d)/, bad: /audio|realtime|transcribe|tts|image|search|instruct|codex|embed|moderation/i,
-    prefer: [/^gpt-4o-mini$/, /^gpt-4\.1-mini$/, /^gpt-5-mini/, /^gpt-4o$/, /^gpt-4\.1$/], isVision: /^(gpt-4o|gpt-4\.1|gpt-5)/ },
-  anthropic: { label: 'Anthropic Claude', kind: 'anthropic', vision: true,
-    url: 'https://api.anthropic.com/v1/messages', modelsUrl: 'https://api.anthropic.com/v1/models',
-    text: ['claude-sonnet-4-5', 'claude-haiku-4-5'], visionModels: ['claude-sonnet-4-5', 'claude-haiku-4-5'],
-    prefer: [/sonnet/, /haiku/, /opus/] },
-  xai: { label: 'xAI Grok', kind: 'openai', vision: false,
-    url: 'https://api.x.ai/v1/chat/completions', modelsUrl: 'https://api.x.ai/v1/models',
-    text: ['grok-4-fast', 'grok-3-mini'], bad: /image|imagine|video|vision/i, prefer: [/fast/, /mini/, /grok/] },
-  deepseek: { label: 'DeepSeek', kind: 'openai', vision: false,
-    url: 'https://api.deepseek.com/chat/completions', modelsUrl: 'https://api.deepseek.com/models',
-    text: ['deepseek-chat', 'deepseek-reasoner'], prefer: [/deepseek-chat/, /deepseek-reasoner/] },
-  cerebras: { label: 'Cerebras', kind: 'openai', vision: false,
-    url: 'https://api.cerebras.ai/v1/chat/completions', modelsUrl: 'https://api.cerebras.ai/v1/models',
-    text: ['llama-3.3-70b', 'gpt-oss-120b'], prefer: [/llama-3\.3-70b/, /gpt-oss/, /llama/] },
-  nvidia: { label: 'NVIDIA', kind: 'openai', vision: false,
-    url: 'https://integrate.api.nvidia.com/v1/chat/completions', modelsUrl: 'https://integrate.api.nvidia.com/v1/models',
-    text: ['meta/llama-3.3-70b-instruct'], bad: /embed|rerank|vision|vl|clip|guard|reward|parse/i, prefer: [/llama-3\.3-70b/, /llama/, /nemotron/] },
-  perplexity: { label: 'Perplexity', kind: 'openai', vision: false,
-    url: 'https://api.perplexity.ai/chat/completions', text: ['sonar', 'sonar-pro'] },
-  huggingface: { label: 'Hugging Face', kind: 'openai', vision: false,
-    url: 'https://router.huggingface.co/v1/chat/completions', modelsUrl: 'https://router.huggingface.co/v1/models',
-    text: ['meta-llama/Llama-3.3-70B-Instruct'], prefer: [/Llama-3\.3-70B/i, /Qwen/i] },
-  mistral: { label: 'Mistral', kind: 'openai', vision: false,
-    url: 'https://api.mistral.ai/v1/chat/completions', modelsUrl: 'https://api.mistral.ai/v1/models',
-    text: ['mistral-small-latest'], bad: /embed|moderation|ocr|codestral-embed/i, prefer: [/small/, /medium/, /large/] },
-  together: { label: 'Together AI', kind: 'openai', visio
+document.querySelectorAll('.glass').forEach(el=>{
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px')});
+  el.addEventListener('pointerleave',()=>{el.style.setProperty('--x','-300px')});
+});
+</script>
+</body>
+</html>
